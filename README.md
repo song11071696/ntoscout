@@ -56,7 +56,7 @@ The link plan named the library that the qnx-ports build recipes later added in 
 (pistache and restbed `-lsocket`, libuv `-lm`/`-lfsnotify`, lighttpd `-lfsnotify`).
 About half the files is roughly what to expect from a tool that does not compile anything. Many porting edits are
 new QNX code (a new audio backend, a resolver feature) or a `#define` placed far from the line that needed it, and no
-static scan can predict those. Compared with grep it finds 1.7x as many of the files porters edited, but it also flags
+static scan can predict those. Compared with grep it finds 1.6-1.7x as many of the files porters edited, but it also flags
 more files. Full method, the weak numbers, and how to reproduce them: [eval/RESULTS.md](eval/RESULTS.md).
 
 ## Install and run
@@ -105,10 +105,11 @@ scp gw_qnx qnxuser@<target>:/data/home/qnxuser/ && ssh qnxuser@<target> ./gw_qnx
    This is how ntoscout knows that `inotify_init()` exists on QNX but needs `-lfsnotify`, and that `regcomp()` needs
    `-lregex`. Three of the 2,187 entries:
    ```json
-   "inotify_init": {"headers": ["sys/inotify.h"], "libs": ["fsnotify"], "page": "\u2026/lib_ref/topic/i/inotify_init.html"}
-   "regcomp": {"headers": ["regex.h"], "libs": ["regex"], "page": "\u2026/lib_ref/topic/r/regcomp.html"}
-   "ThreadCtl": {"headers": ["sys/neutrino.h"], "libs": ["c"], "page": "\u2026/lib_ref/topic/t/threadctl.html"}
-   ``` A test (`tests/test_rules_consistency.py`) checks that no rule calls a function "Linux-only" if QNX 8.0
+   "inotify_init": {"headers": ["sys/inotify.h"], "libs": ["fsnotify"], "page": "…/lib_ref/topic/i/inotify_init.html"}
+   "regcomp": {"headers": ["regex.h"], "libs": ["regex"], "page": "…/lib_ref/topic/r/regcomp.html"}
+   "ThreadCtl": {"headers": ["sys/neutrino.h"], "libs": ["c"], "page": "…/lib_ref/topic/t/threadctl.html"}
+   ```
+   A test (`tests/test_rules_consistency.py`) checks that no rule calls a function "Linux-only" if QNX 8.0
    documents it.
 2. **Differential preprocessor.** Every `#if` chain is evaluated twice, once with the macros gcc defines on Linux
    and once with what `qcc` defines for QNX 8.0 (`__QNX__=800`, `__QNXNTO__`, `__unix__`). Unknown project macros
