@@ -1,0 +1,22 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.8", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install . pytest
+      - run: python -m pytest -q
+      - run: ./tools/stubcheck.sh
+      - name: Linux example builds with gcc
+        run: cc -O2 -Wall -o gw examples/telemetry_gw/gw.c
+      - name: ported example is clean for QNX 8.0
+        run: ntoscout scan examples/telemetry_gw_qnx --fail-on warning
+      - name: original example fails the QNX gate (expected)
+        run: "! ntoscout scan examples/telemetry_gw --fail-on error --format summary"

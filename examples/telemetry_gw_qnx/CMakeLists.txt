@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+project(telemetry_gw_qnx C)
+add_executable(gw_qnx gw_qnx.c)
+if(QNX)
+  # QNX keeps sockets and regex out of libc (found by ntoscout's link plan)
+  target_link_libraries(gw_qnx socket regex)
+endif()
+install(TARGETS gw_qnx)

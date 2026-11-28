@@ -1,0 +1,35 @@
+{
+ "dev": [
+  "Fast-DDS",
+  "OpenTTD",
+  "SDL",
+  "asio",
+  "azure-iot-sdk-c",
+  "bash",
+  "c-ares",
+  "capnproto",
+  "dlt-daemon",
+  "glib",
+  "libxml2",
+  "ntttcp-for-linux",
+  "restbed",
+  "vsomeip"
+ ],
+ "test": [
+  "abseil-cpp",
+  "benchmark",
+  "cpuinfo",
+  "glog",
+  "googletest",
+  "grpc",
+  "libevent",
+  "libuv",
+  "lighttpd1.4",
+  "lua",
+  "nghttp2",
+  "pistache",
+  "protobuf",
+  "tinyxml2",
+  "zenoh-pico"
+ ]
+}

@@ -1,0 +1,733 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "ntoscout",
+          "version": "0.4.0",
+          "informationUri": "https://github.com/song11071696/ntoscout",
+          "rules": [
+            {
+              "id": "QNX001",
+              "name": "Linux-only header <sys/epoll.h>",
+              "shortDescription": {
+                "text": "Linux-only header <sys/epoll.h>"
+              },
+              "fullDescription": {
+                "text": "<sys/epoll.h> does not exist on QNX OS 8.0."
+              },
+              "help": {
+                "text": "Replace with: poll()/select() or ionotify()."
+              },
+              "helpUri": "https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/porting_Deep_analysis.html"
+            },
+            {
+              "id": "QNX002",
+              "name": "Linux-only header <sys/eventfd.h>",
+              "shortDescription": {
+                "text": "Linux-only header <sys/eventfd.h>"
+              },
+              "fullDescription": {
+                "text": "<sys/eventfd.h> does not exist on QNX OS 8.0."
+              },
+              "help": {
+                "text": "Replace with: pulse or pipe()."
+              },
+              "helpUri": "https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/sysarch_Create_shim.html"
+            },
+            {
+              "id": "QNX003",
+              "name": "Linux-only header <sys/signalfd.h>",
+              "shortDescription": {
+                "text": "Linux-only header <sys/signalfd.h>"
+              },
+              "fullDescription": {
+                "text": "<sys/signalfd.h> does not exist on QNX OS 8.0."
+              },
+              "help": {
+                "text": "Replace with: sigwaitinfo() thread or SIGEV_PULSE."
+              },
+              "helpUri": "https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/sysarch_Create_shim.html"
+            },
+            {
+              "id": "QNX004",
+              "name": "Linux-only header <sys/timerfd.h>",
+              "shortDescription": {
+                "text": "Linux-only header <sys/timerfd.h>"
+              },
+              "fullDescription": {
+                "text": "<sys/timerfd.h> does not exist on QNX OS 8.0."
+              },
+              "help": {
+                "text": "Replace with: timer_create() + SIGEV_PULSE."
+              },
+              "helpUri": "https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/sysarch_Create_shim.html"
+            },
+            {
+              "id": "QNX006",
+              "name": "Linux-only header <sys/prctl.h>",
+              "shortDescription": {
+                "text": "Linux-only header <sys/prctl.h>"
+              },
+              "fullDescription": {
+                "text": "<sys/prctl.h> does not exist on QNX OS 8.0."
+              },
+              "help": {
+                "text": "Replace with: pthread_setname_np() / procmgr_ability()."
+              },
+              "helpUri": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/p/pthread_setname_np.html"
+            },
+            {
+              "id": "QNX009",
+              "name": "Linux-only header <sys/sysinfo.h>",
+              "shortDescription": {
+                "text": "Linux-only header <sys/sysinfo.h>"
+              },
+              "fullDescription": {
+                "text": "<sys/sysinfo.h> does not exist on QNX OS 8.0."
+              },
+              "help": {
+                "text": "Replace with: sysconf() / syspage."
+              },
+              "helpUri": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/sysconf.html"
+            },
+            {
+              "id": "QNX005",
+              "name": "Linux CPU-affinity API",
+              "shortDescription": {
+                "text": "Linux CPU-affinity API"
+              },
+              "fullDescription": {
+                "text": "CPU_ZERO() is not available on QNX OS 8.0. QNX sets thread affinity with a runmask, not cpu_set_t / sched_setaffinity."
+              },
+              "help": {
+                "text": "ThreadCtl(_NTO_TCTL_RUNMASK, (void*)mask) for the calling thread, or _NTO_TCTL_RUNMASK_GET_AND_SET_INHERIT to also set the inherit mask for threads it creates."
+              },
+              "helpUri": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/t/threadctl.html"
+            },
+            {
+              "id": "QNX032",
+              "name": "SOL_TCP is a Linux alias",
+              "shortDescription": {
+                "text": "SOL_TCP is a Linux alias"
+              },
+              "fullDescription": {
+                "text": "FreeBSD-derived io-sock headers use IPPROTO_TCP as the TCP option level (the ntttcp QNX port had to #define SOL_TCP 6)."
+              },
+              "help": {
+                "text": "Use IPPROTO_TCP (portable everywhere)."
+              },
+              "helpUri": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.io_sock/topic/socket_api.html"
+            },
+            {
+              "id": "QNX031",
+              "name": "Linux peer-credential API (SO_PEERCRED / struct ucred)",
+              "shortDescription": {
+                "text": "Linux peer-credential API (SO_PEERCRED / struct ucred)"
+              },
+              "fullDescription": {
+                "text": "QNX 8.0 networking (io-sock) is ported from FreeBSD, which has no SO_PEERCRED/struct ucred (the vsomeip QNX port switched to SCM_CREDS + struct sockcred)."
+              },
+              "help": {
+                "text": "getpeereid() (in the io-sock API list) or SCM_CREDS ancillary data with struct sockcred."
+              },
+              "helpUri": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.io_sock/topic/socket_api.html"
+            },
+            {
+              "id": "QNX040",
+              "name": "/proc/self/exe is a Linux symlink",
+              "shortDescription": {
+                "text": "/proc/self/exe is a Linux symlink"
+              },
+              "fullDescription": {
+                "text": "On QNX the executable path is /proc/self/exefile, a text file, not a symlink - readlink() fails (SDL handles exactly this)."
+              },
+              "help": {
+                "text": "On QNX read /proc/self/exefile as a file (or use _cmdname())."
+              },
+              "helpUri": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/about.html"
+            },
+            {
+              "id": "QNX060",
+              "name": "Missing QNX link library",
+              "shortDescription": {
+                "text": "Missing QNX link library"
+              },
+              "fullDescription": {
+                "text": "regcomp, regfree need -lregex on QNX (regcomp()/regexec() live in libregex on QNX.) and no build file mentions it."
+              },
+              "help": {
+                "text": "Add the library for QNX builds, e.g. `if(QNX) target_link_libraries(<tgt> regex) endif()`."
+              },
+              "helpUri": "https://www.qnx.com/developers/docs/qnxeverywhere/com.qnx.doc.qpg/topic/port_Build_systems.html"
+            },
+            {
+              "id": "QNX030",
+              "name": "SA_RESTART is not a QNX sigaction flag",
+              "shortDescription": {
+                "text": "SA_RESTART is not a QNX sigaction flag"
+              },
+              "fullDescription": {
+                "text": "The QNX 8.0 sigaction sa_flags list has SA_NOCLDSTOP, SA_NOCLDWAIT, SA_NODEFER, SA_ONSTACK, SA_RESETHAND and SA_SIGINFO - no SA_RESTART. Code that relies on automatic restart will see EINTR (asio and OpenTTD ports both had to special-case this)."
+              },
+              "help": {
+                "text": "Handle EINTR explicitly around blocking calls; on QNX define the flag to 0 only after doing so."
+              },
+              "helpUri": "https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.lib_ref/topic/s/sigaction_struct.html"
+            },
+            {
+              "id": "QNX050",
+              "name": "Linux and QNX compile different code here",
+              "shortDescription": {
+                "text": "Linux and QNX compile different code here"
+              },
+              "fullDescription": {
+                "text": "`#if defined(__linux__)`: Linux compiles the #if branch at line 112 (defined(__linux__)), QNX compiles nothing (no branch)."
+              },
+              "help": {
+                "text": "Decide explicitly: add `|| defined(__QNX__)` to the branch QNX should share, or add a `#elif defined(__QNX__)` branch."
+              },
+              "helpUri": "https://github.com/qnx-ports"
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "QNX001",
+          "level": "error",
+          "message": {
+            "text": "<sys/epoll.h> does not exist on QNX OS 8.0. Fix: Replace with: poll()/select() or ionotify()."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX002",
+          "level": "error",
+          "message": {
+            "text": "<sys/eventfd.h> does not exist on QNX OS 8.0. Fix: Replace with: pulse or pipe()."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX003",
+          "level": "error",
+          "message": {
+            "text": "<sys/signalfd.h> does not exist on QNX OS 8.0. Fix: Replace with: sigwaitinfo() thread or SIGEV_PULSE."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX004",
+          "level": "error",
+          "message": {
+            "text": "<sys/timerfd.h> does not exist on QNX OS 8.0. Fix: Replace with: timer_create() + SIGEV_PULSE."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX006",
+          "level": "error",
+          "message": {
+            "text": "<sys/prctl.h> does not exist on QNX OS 8.0. Fix: Replace with: pthread_setname_np() / procmgr_ability()."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 23
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX009",
+          "level": "error",
+          "message": {
+            "text": "<sys/sysinfo.h> does not exist on QNX OS 8.0. Fix: Replace with: sysconf() / syspage."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 24
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX005",
+          "level": "error",
+          "message": {
+            "text": "CPU_ZERO() is not available on QNX OS 8.0. QNX sets thread affinity with a runmask, not cpu_set_t / sched_setaffinity. Fix: ThreadCtl(_NTO_TCTL_RUNMASK, (void*)mask) for the calling thread, or _NTO_TCTL_RUNMASK_GET_AND_SET_INHERIT to also set the inherit mask for threads it creates."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 35
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX005",
+          "level": "error",
+          "message": {
+            "text": "CPU_SET() is not available on QNX OS 8.0. QNX sets thread affinity with a runmask, not cpu_set_t / sched_setaffinity. Fix: ThreadCtl(_NTO_TCTL_RUNMASK, (void*)mask) for the calling thread, or _NTO_TCTL_RUNMASK_GET_AND_SET_INHERIT to also set the inherit mask for threads it creates."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 36
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX005",
+          "level": "error",
+          "message": {
+            "text": "sched_setaffinity() is not available on QNX OS 8.0. QNX sets thread affinity with a runmask, not cpu_set_t / sched_setaffinity. Fix: ThreadCtl(_NTO_TCTL_RUNMASK, (void*)mask) for the calling thread, or _NTO_TCTL_RUNMASK_GET_AND_SET_INHERIT to also set the inherit mask for threads it creates."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 37
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX032",
+          "level": "error",
+          "message": {
+            "text": "FreeBSD-derived io-sock headers use IPPROTO_TCP as the TCP option level (the ntttcp QNX port had to #define SOL_TCP 6). Fix: Use IPPROTO_TCP (portable everywhere)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 45
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX031",
+          "level": "error",
+          "message": {
+            "text": "QNX 8.0 networking (io-sock) is ported from FreeBSD, which has no SO_PEERCRED/struct ucred (the vsomeip QNX port switched to SCM_CREDS + struct sockcred). Fix: getpeereid() (in the io-sock API list) or SCM_CREDS ancillary data with struct sockcred."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 56
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX031",
+          "level": "error",
+          "message": {
+            "text": "QNX 8.0 networking (io-sock) is ported from FreeBSD, which has no SO_PEERCRED/struct ucred (the vsomeip QNX port switched to SCM_CREDS + struct sockcred). Fix: getpeereid() (in the io-sock API list) or SCM_CREDS ancillary data with struct sockcred."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 58
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX040",
+          "level": "error",
+          "message": {
+            "text": "On QNX the executable path is /proc/self/exefile, a text file, not a symlink - readlink() fails (SDL handles exactly this). Fix: On QNX read /proc/self/exefile as a file (or use _cmdname())."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 64
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX009",
+          "level": "error",
+          "message": {
+            "text": "sysinfo() is not available on QNX OS 8.0. sysinfo() and get_nprocs() are glibc extensions, not in the QNX 8.0 C library. Fix: CPU count: sysconf(_SC_NPROCESSORS_ONLN). Memory and CPU details: the system page (SYSPAGE_ENTRY)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 71
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX006",
+          "level": "error",
+          "message": {
+            "text": "prctl() is not available on QNX OS 8.0. prctl does not exist on QNX. Fix: PR_SET_NAME -> pthread_setname_np(0, name). Privilege/capability options -> procmgr_ability()."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 81
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX002",
+          "level": "error",
+          "message": {
+            "text": "eventfd() is not available on QNX OS 8.0. eventfd is a Linux kernel object; the QNX porting guide calls it out as needing a shim. Fix: For thread/process wake-ups use a pulse (MsgSendPulse) on a channel, or a pipe() pair; or a small eventfd shim as described in the QNX porting guide."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 91
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX003",
+          "level": "error",
+          "message": {
+            "text": "signalfd() is not available on QNX OS 8.0. QNX has no signalfd (porting guide: needs a shim). Fix: Block the signals and use sigwaitinfo() in a dedicated thread, or deliver events as pulses (SIGEV_PULSE)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 97
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX004",
+          "level": "error",
+          "message": {
+            "text": "timerfd_create() is not available on QNX OS 8.0. QNX has no timerfd (porting guide: needs a shim). Fix: Use timer_create() with a SIGEV_PULSE sigevent so expirations arrive as pulses on your channel (deterministic, priority-aware), or SIGEV_THREAD."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 99
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX004",
+          "level": "error",
+          "message": {
+            "text": "timerfd_settime() is not available on QNX OS 8.0. QNX has no timerfd (porting guide: needs a shim). Fix: Use timer_create() with a SIGEV_PULSE sigevent so expirations arrive as pulses on your channel (deterministic, priority-aware), or SIGEV_THREAD."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 101
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX001",
+          "level": "error",
+          "message": {
+            "text": "epoll_create1() is not available on QNX OS 8.0. QNX OS 8.0 has no epoll. The QNX porting guide lists epoll as a kernel feature to replace. Fix: Use poll()/select() (both in libc), or QNX-native ionotify() which delivers a pulse to your channel when an fd becomes ready. qnx-ports maintains an epoll emulation layer (github.com/qnx-ports/epoll)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 103
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX001",
+          "level": "error",
+          "message": {
+            "text": "epoll_ctl() is not available on QNX OS 8.0. QNX OS 8.0 has no epoll. The QNX porting guide lists epoll as a kernel feature to replace. Fix: Use poll()/select() (both in libc), or QNX-native ionotify() which delivers a pulse to your channel when an fd becomes ready. qnx-ports maintains an epoll emulation layer (github.com/qnx-ports/epoll)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 105
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX001",
+          "level": "error",
+          "message": {
+            "text": "epoll_ctl() is not available on QNX OS 8.0. QNX OS 8.0 has no epoll. The QNX porting guide lists epoll as a kernel feature to replace. Fix: Use poll()/select() (both in libc), or QNX-native ionotify() which delivers a pulse to your channel when an fd becomes ready. qnx-ports maintains an epoll emulation layer (github.com/qnx-ports/epoll)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 106
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX001",
+          "level": "error",
+          "message": {
+            "text": "epoll_ctl() is not available on QNX OS 8.0. QNX OS 8.0 has no epoll. The QNX porting guide lists epoll as a kernel feature to replace. Fix: Use poll()/select() (both in libc), or QNX-native ionotify() which delivers a pulse to your channel when an fd becomes ready. qnx-ports maintains an epoll emulation layer (github.com/qnx-ports/epoll)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 107
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX001",
+          "level": "error",
+          "message": {
+            "text": "epoll_wait() is not available on QNX OS 8.0. QNX OS 8.0 has no epoll. The QNX porting guide lists epoll as a kernel feature to replace. Fix: Use poll()/select() (both in libc), or QNX-native ionotify() which delivers a pulse to your channel when an fd becomes ready. qnx-ports maintains an epoll emulation layer (github.com/qnx-ports/epoll)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 122
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX060",
+          "level": "warning",
+          "message": {
+            "text": "regcomp, regfree need -lregex on QNX (regcomp()/regexec() live in libregex on QNX.) and no build file mentions it. Fix: Add the library for QNX builds, e.g. `if(QNX) target_link_libraries(<tgt> regex) endif()`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX060",
+          "level": "warning",
+          "message": {
+            "text": "connect, getsockopt, inet_pton, setsockopt, socket need -lsocket on QNX (Unlike glibc, QNX libc has no sockets: link libsocket (porting guide + C Library Reference).) and no build file mentions it. Fix: Add the library for QNX builds, e.g. `if(QNX) target_link_libraries(<tgt> socket) endif()`."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "CMakeLists.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX030",
+          "level": "warning",
+          "message": {
+            "text": "The QNX 8.0 sigaction sa_flags list has SA_NOCLDSTOP, SA_NOCLDWAIT, SA_NODEFER, SA_ONSTACK, SA_RESETHAND and SA_SIGINFO - no SA_RESTART. Code that relies on automatic restart will see EINTR (asio and OpenTTD ports both had to special-case this). Fix: Handle EINTR explicitly around blocking calls; on QNX define the flag to 0 only after doing so."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 88
+                }
+              }
+            }
+          ]
+        },
+        {
+          "ruleId": "QNX050",
+          "level": "warning",
+          "message": {
+            "text": "`#if defined(__linux__)`: Linux compiles the #if branch at line 112 (defined(__linux__)), QNX compiles nothing (no branch). Fix: Decide explicitly: add `|| defined(__QNX__)` to the branch QNX should share, or add a `#elif defined(__QNX__)` branch."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "gw.c"
+                },
+                "region": {
+                  "startLine": 112
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

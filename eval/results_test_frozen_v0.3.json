@@ -1,0 +1,662 @@
+[
+ {
+  "project": "abseil-cpp",
+  "upstream": "abseil/abseil-cpp",
+  "base": "b014bff59d",
+  "files_scanned": 817,
+  "lines": 261427,
+  "seconds": 1.37,
+  "tool": {
+   "files_hit": 1,
+   "files": 6,
+   "hunks_hit": 0,
+   "hunks": 6,
+   "locations": 43,
+   "flagged_files": 23,
+   "flagged_files_in_truth": 1
+  },
+  "tool_ew": {
+   "files_hit": 1,
+   "files": 6,
+   "hunks_hit": 0,
+   "hunks": 6,
+   "locations": 35,
+   "flagged_files": 19,
+   "flagged_files_in_truth": 1
+  },
+  "grep": {
+   "files_hit": 3,
+   "files": 6,
+   "hunks_hit": 2,
+   "hunks": 6,
+   "locations": 63,
+   "flagged_files": 26,
+   "flagged_files_in_truth": 3
+  },
+  "link_plan": {
+   "m": false,
+   "socket": false
+  },
+  "rules": [
+   "QNX013",
+   "QNX016",
+   "QNX040",
+   "QNX042",
+   "QNX043",
+   "QNX050",
+   "QNX051",
+   "QNX052",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "benchmark",
+  "upstream": "google/benchmark",
+  "base": "344117638c",
+  "files_scanned": 94,
+  "lines": 17465,
+  "seconds": 0.1,
+  "tool": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 18,
+   "flagged_files": 3,
+   "flagged_files_in_truth": 0
+  },
+  "tool_ew": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 11,
+   "flagged_files": 2,
+   "flagged_files_in_truth": 0
+  },
+  "grep": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 1,
+   "flagged_files": 1,
+   "flagged_files_in_truth": 0
+  },
+  "link_plan": {
+   "m": false,
+   "regex": false,
+   "socket": false
+  },
+  "rules": [
+   "QNX005",
+   "QNX041",
+   "QNX042",
+   "QNX052",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "cpuinfo",
+  "upstream": "pytorch/cpuinfo",
+  "base": "3c8b1533ac",
+  "files_scanned": 252,
+  "lines": 314945,
+  "seconds": 1.17,
+  "tool": {
+   "files_hit": 3,
+   "files": 3,
+   "hunks_hit": 2,
+   "hunks": 31,
+   "locations": 565,
+   "flagged_files": 107,
+   "flagged_files_in_truth": 3
+  },
+  "tool_ew": {
+   "files_hit": 3,
+   "files": 3,
+   "hunks_hit": 2,
+   "hunks": 31,
+   "locations": 505,
+   "flagged_files": 107,
+   "flagged_files_in_truth": 3
+  },
+  "grep": {
+   "files_hit": 3,
+   "files": 3,
+   "hunks_hit": 2,
+   "hunks": 31,
+   "locations": 16,
+   "flagged_files": 7,
+   "flagged_files_in_truth": 3
+  },
+  "link_plan": {
+   "m": false,
+   "socket": false
+  },
+  "rules": [
+   "QNX013",
+   "QNX016",
+   "QNX020",
+   "QNX041",
+   "QNX042",
+   "QNX050",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "glog",
+  "upstream": "google/glog",
+  "base": "b33e3bad4c",
+  "files_scanned": 44,
+  "lines": 15040,
+  "seconds": 0.08,
+  "tool": {
+   "files_hit": 4,
+   "files": 8,
+   "hunks_hit": 1,
+   "hunks": 15,
+   "locations": 18,
+   "flagged_files": 11,
+   "flagged_files_in_truth": 4
+  },
+  "tool_ew": {
+   "files_hit": 3,
+   "files": 8,
+   "hunks_hit": 1,
+   "hunks": 15,
+   "locations": 16,
+   "flagged_files": 10,
+   "flagged_files_in_truth": 3
+  },
+  "grep": {
+   "files_hit": 1,
+   "files": 8,
+   "hunks_hit": 0,
+   "hunks": 15,
+   "locations": 4,
+   "flagged_files": 3,
+   "flagged_files_in_truth": 1
+  },
+  "link_plan": {
+   "m": false
+  },
+  "rules": [
+   "QNX012",
+   "QNX016",
+   "QNX041",
+   "QNX050",
+   "QNX051",
+   "QNX052",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "googletest",
+  "upstream": "google/googletest",
+  "base": "b796f7d446",
+  "files_scanned": 155,
+  "lines": 85910,
+  "seconds": 0.41,
+  "tool": {
+   "files_hit": 1,
+   "files": 2,
+   "hunks_hit": 0,
+   "hunks": 3,
+   "locations": 10,
+   "flagged_files": 5,
+   "flagged_files_in_truth": 1
+  },
+  "tool_ew": {
+   "files_hit": 1,
+   "files": 2,
+   "hunks_hit": 0,
+   "hunks": 3,
+   "locations": 1,
+   "flagged_files": 1,
+   "flagged_files_in_truth": 1
+  },
+  "grep": {
+   "files_hit": 0,
+   "files": 2,
+   "hunks_hit": 0,
+   "hunks": 3,
+   "locations": 1,
+   "flagged_files": 1,
+   "flagged_files_in_truth": 0
+  },
+  "link_plan": {
+   "m": false,
+   "regex": true,
+   "socket": false
+  },
+  "rules": [
+   "QNX015",
+   "QNX043",
+   "QNX052",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "grpc",
+  "upstream": "grpc/grpc",
+  "base": "d167fe7467",
+  "files_scanned": 4170,
+  "lines": 1574933,
+  "seconds": 14.44,
+  "tool": {
+   "files_hit": 9,
+   "files": 17,
+   "hunks_hit": 6,
+   "hunks": 19,
+   "locations": 87,
+   "flagged_files": 50,
+   "flagged_files_in_truth": 9
+  },
+  "tool_ew": {
+   "files_hit": 8,
+   "files": 17,
+   "hunks_hit": 6,
+   "hunks": 19,
+   "locations": 80,
+   "flagged_files": 48,
+   "flagged_files_in_truth": 8
+  },
+  "grep": {
+   "files_hit": 1,
+   "files": 17,
+   "hunks_hit": 0,
+   "hunks": 19,
+   "locations": 15,
+   "flagged_files": 4,
+   "flagged_files_in_truth": 1
+  },
+  "link_plan": {
+   "atomic": false,
+   "m": true,
+   "socket": false
+  },
+  "rules": [
+   "QNX020",
+   "QNX032",
+   "QNX033",
+   "QNX041",
+   "QNX043",
+   "QNX050",
+   "QNX052",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "libuv",
+  "upstream": "libuv/libuv",
+  "base": "5152db2cbf",
+  "files_scanned": 360,
+  "lines": 109651,
+  "seconds": 0.52,
+  "tool": {
+   "files_hit": 7,
+   "files": 15,
+   "hunks_hit": 3,
+   "hunks": 34,
+   "locations": 125,
+   "flagged_files": 44,
+   "flagged_files_in_truth": 7
+  },
+  "tool_ew": {
+   "files_hit": 7,
+   "files": 15,
+   "hunks_hit": 1,
+   "hunks": 34,
+   "locations": 106,
+   "flagged_files": 38,
+   "flagged_files_in_truth": 7
+  },
+  "grep": {
+   "files_hit": 7,
+   "files": 15,
+   "hunks_hit": 6,
+   "hunks": 34,
+   "locations": 117,
+   "flagged_files": 33,
+   "flagged_files_in_truth": 7
+  },
+  "link_plan": {
+   "atomic": false,
+   "fsnotify": false,
+   "m": false,
+   "socket": true
+  },
+  "rules": [
+   "QNX001",
+   "QNX005",
+   "QNX006",
+   "QNX009",
+   "QNX016",
+   "QNX030",
+   "QNX035",
+   "QNX040",
+   "QNX041",
+   "QNX042",
+   "QNX050",
+   "QNX052",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "lighttpd1.4",
+  "upstream": "lighttpd/lighttpd1.4",
+  "base": "a45bc54d18",
+  "files_scanned": 190,
+  "lines": 123151,
+  "seconds": 0.71,
+  "tool": {
+   "files_hit": 1,
+   "files": 2,
+   "hunks_hit": 1,
+   "hunks": 2,
+   "locations": 32,
+   "flagged_files": 10,
+   "flagged_files_in_truth": 1
+  },
+  "tool_ew": {
+   "files_hit": 1,
+   "files": 2,
+   "hunks_hit": 0,
+   "hunks": 2,
+   "locations": 29,
+   "flagged_files": 9,
+   "flagged_files_in_truth": 1
+  },
+  "grep": {
+   "files_hit": 0,
+   "files": 2,
+   "hunks_hit": 0,
+   "hunks": 2,
+   "locations": 24,
+   "flagged_files": 9,
+   "flagged_files_in_truth": 0
+  },
+  "link_plan": {
+   "fsnotify": false,
+   "socket": true
+  },
+  "rules": [
+   "QNX006",
+   "QNX007",
+   "QNX013",
+   "QNX016",
+   "QNX030",
+   "QNX033",
+   "QNX050",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "lua",
+  "upstream": "lua/lua",
+  "base": "cb88c1cd5d",
+  "files_scanned": 68,
+  "lines": 33355,
+  "seconds": 0.17,
+  "tool": {
+   "files_hit": 1,
+   "files": 2,
+   "hunks_hit": 1,
+   "hunks": 3,
+   "locations": 1,
+   "flagged_files": 1,
+   "flagged_files_in_truth": 1
+  },
+  "tool_ew": {
+   "files_hit": 1,
+   "files": 2,
+   "hunks_hit": 1,
+   "hunks": 3,
+   "locations": 1,
+   "flagged_files": 1,
+   "flagged_files_in_truth": 1
+  },
+  "grep": {
+   "files_hit": 0,
+   "files": 2,
+   "hunks_hit": 0,
+   "hunks": 3,
+   "locations": 0,
+   "flagged_files": 0,
+   "flagged_files_in_truth": 0
+  },
+  "link_plan": {},
+  "rules": [
+   "QNX050"
+  ]
+ },
+ {
+  "project": "nghttp2",
+  "upstream": "nghttp2/nghttp2",
+  "base": "526ff38e02",
+  "files_scanned": 272,
+  "lines": 148675,
+  "seconds": 0.63,
+  "tool": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 19,
+   "flagged_files": 9,
+   "flagged_files_in_truth": 0
+  },
+  "tool_ew": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 6,
+   "flagged_files": 4,
+   "flagged_files_in_truth": 0
+  },
+  "grep": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 3,
+   "flagged_files": 1,
+   "flagged_files_in_truth": 0
+  },
+  "link_plan": {
+   "m": true,
+   "socket": true
+  },
+  "rules": [
+   "QNX020",
+   "QNX032",
+   "QNX033",
+   "QNX035",
+   "QNX050"
+  ]
+ },
+ {
+  "project": "pistache",
+  "upstream": "pistacheio/pistache",
+  "base": "ddffda861a",
+  "files_scanned": 137,
+  "lines": 61423,
+  "seconds": 0.34,
+  "tool": {
+   "files_hit": 6,
+   "files": 11,
+   "hunks_hit": 4,
+   "hunks": 16,
+   "locations": 50,
+   "flagged_files": 21,
+   "flagged_files_in_truth": 6
+  },
+  "tool_ew": {
+   "files_hit": 6,
+   "files": 11,
+   "hunks_hit": 4,
+   "hunks": 16,
+   "locations": 46,
+   "flagged_files": 19,
+   "flagged_files_in_truth": 6
+  },
+  "grep": {
+   "files_hit": 7,
+   "files": 11,
+   "hunks_hit": 7,
+   "hunks": 16,
+   "locations": 23,
+   "flagged_files": 13,
+   "flagged_files_in_truth": 7
+  },
+  "link_plan": {
+   "socket": false
+  },
+  "rules": [
+   "QNX001",
+   "QNX002",
+   "QNX004",
+   "QNX005",
+   "QNX007",
+   "QNX012",
+   "QNX015",
+   "QNX032",
+   "QNX033",
+   "QNX040",
+   "QNX050",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "protobuf",
+  "upstream": "protocolbuffers/protobuf",
+  "base": "57a6e8df1c",
+  "files_scanned": 1051,
+  "lines": 498979,
+  "seconds": 2.67,
+  "tool": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 7,
+   "flagged_files": 5,
+   "flagged_files_in_truth": 0
+  },
+  "tool_ew": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 6,
+   "flagged_files": 4,
+   "flagged_files_in_truth": 0
+  },
+  "grep": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 5,
+   "flagged_files": 4,
+   "flagged_files_in_truth": 0
+  },
+  "link_plan": {
+   "atomic": true,
+   "m": false,
+   "socket": false
+  },
+  "rules": [
+   "QNX040",
+   "QNX050",
+   "QNX052",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "tinyxml2",
+  "upstream": "leethomason/tinyxml2",
+  "base": "321ea883b7",
+  "files_scanned": 4,
+  "lines": 8268,
+  "seconds": 0.04,
+  "tool": {
+   "files_hit": 1,
+   "files": 1,
+   "hunks_hit": 1,
+   "hunks": 1,
+   "locations": 2,
+   "flagged_files": 2,
+   "flagged_files_in_truth": 1
+  },
+  "tool_ew": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 0,
+   "flagged_files": 0,
+   "flagged_files_in_truth": 0
+  },
+  "grep": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 0,
+   "flagged_files": 0,
+   "flagged_files_in_truth": 0
+  },
+  "link_plan": {},
+  "rules": [
+   "QNX034"
+  ]
+ },
+ {
+  "project": "zenoh-pico",
+  "upstream": "eclipse-zenoh/zenoh-pico",
+  "base": "5e4c6c22e8",
+  "files_scanned": 396,
+  "lines": 75234,
+  "seconds": 0.42,
+  "tool": {
+   "files_hit": 2,
+   "files": 3,
+   "hunks_hit": 0,
+   "hunks": 9,
+   "locations": 6,
+   "flagged_files": 5,
+   "flagged_files_in_truth": 2
+  },
+  "tool_ew": {
+   "files_hit": 2,
+   "files": 3,
+   "hunks_hit": 0,
+   "hunks": 9,
+   "locations": 5,
+   "flagged_files": 4,
+   "flagged_files_in_truth": 2
+  },
+  "grep": {
+   "files_hit": 0,
+   "files": 3,
+   "hunks_hit": 0,
+   "hunks": 9,
+   "locations": 2,
+   "flagged_files": 1,
+   "flagged_files_in_truth": 0
+  },
+  "link_plan": {
+   "atomic": false,
+   "socket": false
+  },
+  "rules": [
+   "QNX043",
+   "QNX050",
+   "QNX051",
+   "QNX060"
+  ]
+ }
+]

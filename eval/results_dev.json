@@ -1,0 +1,617 @@
+[
+ {
+  "project": "Fast-DDS",
+  "upstream": "eProsima/Fast-DDS",
+  "base": "ce37be2111",
+  "files_scanned": 2658,
+  "lines": 1053628,
+  "seconds": 5.47,
+  "tool": {
+   "files_hit": 1,
+   "files": 3,
+   "hunks_hit": 1,
+   "hunks": 9,
+   "locations": 62,
+   "flagged_files": 23,
+   "flagged_files_in_truth": 1
+  },
+  "tool_ew": {
+   "files_hit": 1,
+   "files": 3,
+   "hunks_hit": 1,
+   "hunks": 9,
+   "locations": 45,
+   "flagged_files": 15,
+   "flagged_files_in_truth": 1
+  },
+  "grep": {
+   "files_hit": 0,
+   "files": 3,
+   "hunks_hit": 0,
+   "hunks": 9,
+   "locations": 20,
+   "flagged_files": 9,
+   "flagged_files_in_truth": 0
+  },
+  "link_plan": {
+   "atomic": true,
+   "fsnotify": false,
+   "m": false,
+   "socket": true
+  },
+  "rules": [
+   "QNX007",
+   "QNX010",
+   "QNX012",
+   "QNX015",
+   "QNX016",
+   "QNX034",
+   "QNX043",
+   "QNX050",
+   "QNX051",
+   "QNX053",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "OpenTTD",
+  "upstream": "OpenTTD/OpenTTD",
+  "base": "41b113840a",
+  "files_scanned": 1348,
+  "lines": 466397,
+  "seconds": 2.62,
+  "tool": {
+   "files_hit": 2,
+   "files": 2,
+   "hunks_hit": 1,
+   "hunks": 2,
+   "locations": 16,
+   "flagged_files": 9,
+   "flagged_files_in_truth": 2
+  },
+  "tool_ew": {
+   "files_hit": 2,
+   "files": 2,
+   "hunks_hit": 1,
+   "hunks": 2,
+   "locations": 11,
+   "flagged_files": 5,
+   "flagged_files_in_truth": 2
+  },
+  "grep": {
+   "files_hit": 1,
+   "files": 2,
+   "hunks_hit": 0,
+   "hunks": 2,
+   "locations": 3,
+   "flagged_files": 3,
+   "flagged_files_in_truth": 1
+  },
+  "link_plan": {
+   "m": false,
+   "socket": false
+  },
+  "rules": [
+   "QNX012",
+   "QNX015",
+   "QNX030",
+   "QNX034",
+   "QNX043",
+   "QNX050",
+   "QNX053",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "SDL",
+  "upstream": "libsdl-org/SDL",
+  "base": "4cd981609b",
+  "files_scanned": 1013,
+  "lines": 455184,
+  "seconds": 3.09,
+  "tool": {
+   "files_hit": 3,
+   "files": 9,
+   "hunks_hit": 2,
+   "hunks": 18,
+   "locations": 55,
+   "flagged_files": 34,
+   "flagged_files_in_truth": 3
+  },
+  "tool_ew": {
+   "files_hit": 2,
+   "files": 9,
+   "hunks_hit": 0,
+   "hunks": 18,
+   "locations": 40,
+   "flagged_files": 28,
+   "flagged_files_in_truth": 2
+  },
+  "grep": {
+   "files_hit": 0,
+   "files": 9,
+   "hunks_hit": 0,
+   "hunks": 18,
+   "locations": 10,
+   "flagged_files": 4,
+   "flagged_files_in_truth": 0
+  },
+  "link_plan": {
+   "fsnotify": false,
+   "m": true,
+   "socket": false
+  },
+  "rules": [
+   "QNX011",
+   "QNX013",
+   "QNX020",
+   "QNX034",
+   "QNX050",
+   "QNX051",
+   "QNX053",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "asio",
+  "upstream": "chriskohlhoff/asio",
+  "base": "814f67e730",
+  "files_scanned": 1207,
+  "lines": 251198,
+  "seconds": 1.22,
+  "tool": {
+   "files_hit": 4,
+   "files": 4,
+   "hunks_hit": 2,
+   "hunks": 5,
+   "locations": 29,
+   "flagged_files": 11,
+   "flagged_files_in_truth": 4
+  },
+  "tool_ew": {
+   "files_hit": 1,
+   "files": 4,
+   "hunks_hit": 0,
+   "hunks": 5,
+   "locations": 17,
+   "flagged_files": 6,
+   "flagged_files_in_truth": 1
+  },
+  "grep": {
+   "files_hit": 1,
+   "files": 4,
+   "hunks_hit": 0,
+   "hunks": 5,
+   "locations": 26,
+   "flagged_files": 3,
+   "flagged_files_in_truth": 1
+  },
+  "link_plan": {
+   "m": false,
+   "socket": true
+  },
+  "rules": [
+   "QNX004",
+   "QNX015",
+   "QNX030",
+   "QNX034",
+   "QNX035",
+   "QNX050",
+   "QNX053",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "azure-iot-sdk-c",
+  "upstream": "Azure/azure-iot-sdk-c",
+  "base": "0f497b38e9",
+  "files_scanned": 568,
+  "lines": 297713,
+  "seconds": 1.47,
+  "tool": {
+   "files_hit": 1,
+   "files": 1,
+   "hunks_hit": 2,
+   "hunks": 2,
+   "locations": 31,
+   "flagged_files": 8,
+   "flagged_files_in_truth": 1
+  },
+  "tool_ew": {
+   "files_hit": 1,
+   "files": 1,
+   "hunks_hit": 2,
+   "hunks": 2,
+   "locations": 31,
+   "flagged_files": 8,
+   "flagged_files_in_truth": 1
+  },
+  "grep": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 2,
+   "locations": 0,
+   "flagged_files": 0,
+   "flagged_files_in_truth": 0
+  },
+  "link_plan": {
+   "m": true
+  },
+  "rules": [
+   "QNX050"
+  ]
+ },
+ {
+  "project": "c-ares",
+  "upstream": "c-ares/c-ares",
+  "base": "382ff77691",
+  "files_scanned": 169,
+  "lines": 63735,
+  "seconds": 0.33,
+  "tool": {
+   "files_hit": 1,
+   "files": 9,
+   "hunks_hit": 1,
+   "hunks": 16,
+   "locations": 11,
+   "flagged_files": 6,
+   "flagged_files_in_truth": 1
+  },
+  "tool_ew": {
+   "files_hit": 0,
+   "files": 9,
+   "hunks_hit": 0,
+   "hunks": 16,
+   "locations": 9,
+   "flagged_files": 4,
+   "flagged_files_in_truth": 0
+  },
+  "grep": {
+   "files_hit": 0,
+   "files": 9,
+   "hunks_hit": 0,
+   "hunks": 16,
+   "locations": 3,
+   "flagged_files": 3,
+   "flagged_files_in_truth": 0
+  },
+  "link_plan": {
+   "socket": true
+  },
+  "rules": [
+   "QNX001",
+   "QNX015",
+   "QNX033",
+   "QNX034",
+   "QNX050",
+   "QNX051"
+  ]
+ },
+ {
+  "project": "capnproto",
+  "upstream": "capnproto/capnproto",
+  "base": "10dbbf58fd",
+  "files_scanned": 109,
+  "lines": 67788,
+  "seconds": 0.44,
+  "tool": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 2,
+   "flagged_files": 2,
+   "flagged_files_in_truth": 0
+  },
+  "tool_ew": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 2,
+   "flagged_files": 2,
+   "flagged_files_in_truth": 0
+  },
+  "grep": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 3,
+   "flagged_files": 3,
+   "flagged_files_in_truth": 0
+  },
+  "link_plan": {
+   "socket": false
+  },
+  "rules": [
+   "QNX050",
+   "QNX051",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "dlt-daemon",
+  "upstream": "COVESA/dlt-daemon",
+  "base": "0f2d4cfffa",
+  "files_scanned": 170,
+  "lines": 85484,
+  "seconds": 0.46,
+  "tool": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 35,
+   "flagged_files": 18,
+   "flagged_files_in_truth": 0
+  },
+  "tool_ew": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 35,
+   "flagged_files": 18,
+   "flagged_files_in_truth": 0
+  },
+  "grep": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 16,
+   "flagged_files": 7,
+   "flagged_files_in_truth": 0
+  },
+  "link_plan": {
+   "atomic": false,
+   "socket": false
+  },
+  "rules": [
+   "QNX004",
+   "QNX020",
+   "QNX041",
+   "QNX050",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "glib",
+  "upstream": "GNOME/glib",
+  "base": "282545565a",
+  "files_scanned": 1440,
+  "lines": 800169,
+  "seconds": 3.53,
+  "tool": {
+   "files_hit": 1,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 127,
+   "flagged_files": 46,
+   "flagged_files_in_truth": 1
+  },
+  "tool_ew": {
+   "files_hit": 1,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 105,
+   "flagged_files": 36,
+   "flagged_files_in_truth": 1
+  },
+  "grep": {
+   "files_hit": 1,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 64,
+   "flagged_files": 27,
+   "flagged_files_in_truth": 1
+  },
+  "link_plan": {
+   "atomic": true,
+   "fsnotify": false,
+   "m": false,
+   "socket": true
+  },
+  "rules": [
+   "QNX001",
+   "QNX002",
+   "QNX005",
+   "QNX006",
+   "QNX007",
+   "QNX010",
+   "QNX013",
+   "QNX016",
+   "QNX020",
+   "QNX030",
+   "QNX031",
+   "QNX033",
+   "QNX035",
+   "QNX043",
+   "QNX050",
+   "QNX051",
+   "QNX053",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "libxml2",
+  "upstream": "GNOME/libxml2",
+  "base": "cdd2575f7f",
+  "files_scanned": 175,
+  "lines": 285143,
+  "seconds": 1.39,
+  "tool": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 0,
+   "flagged_files": 0,
+   "flagged_files_in_truth": 0
+  },
+  "tool_ew": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 0,
+   "flagged_files": 0,
+   "flagged_files_in_truth": 0
+  },
+  "grep": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 1,
+   "flagged_files": 1,
+   "flagged_files_in_truth": 0
+  },
+  "link_plan": {
+   "m": true,
+   "socket": true
+  },
+  "rules": []
+ },
+ {
+  "project": "ntttcp-for-linux",
+  "upstream": "microsoft/ntttcp-for-linux",
+  "base": "b483afe00b",
+  "files_scanned": 23,
+  "lines": 4827,
+  "seconds": 0.03,
+  "tool": {
+   "files_hit": 2,
+   "files": 2,
+   "hunks_hit": 1,
+   "hunks": 3,
+   "locations": 18,
+   "flagged_files": 5,
+   "flagged_files_in_truth": 2
+  },
+  "tool_ew": {
+   "files_hit": 2,
+   "files": 2,
+   "hunks_hit": 1,
+   "hunks": 3,
+   "locations": 18,
+   "flagged_files": 5,
+   "flagged_files_in_truth": 2
+  },
+  "grep": {
+   "files_hit": 0,
+   "files": 2,
+   "hunks_hit": 0,
+   "hunks": 3,
+   "locations": 0,
+   "flagged_files": 0,
+   "flagged_files_in_truth": 0
+  },
+  "link_plan": {
+   "m": false,
+   "socket": false
+  },
+  "rules": [
+   "QNX001",
+   "QNX005",
+   "QNX032",
+   "QNX041",
+   "QNX042",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "restbed",
+  "upstream": "Corvusoft/restbed",
+  "base": "5817f08088",
+  "files_scanned": 177,
+  "lines": 23419,
+  "seconds": 0.14,
+  "tool": {
+   "files_hit": 1,
+   "files": 1,
+   "hunks_hit": 1,
+   "hunks": 1,
+   "locations": 4,
+   "flagged_files": 1,
+   "flagged_files_in_truth": 1
+  },
+  "tool_ew": {
+   "files_hit": 1,
+   "files": 1,
+   "hunks_hit": 1,
+   "hunks": 1,
+   "locations": 3,
+   "flagged_files": 1,
+   "flagged_files_in_truth": 1
+  },
+  "grep": {
+   "files_hit": 0,
+   "files": 1,
+   "hunks_hit": 0,
+   "hunks": 1,
+   "locations": 0,
+   "flagged_files": 0,
+   "flagged_files_in_truth": 0
+  },
+  "link_plan": {
+   "m": false,
+   "socket": false
+  },
+  "rules": [
+   "QNX032",
+   "QNX053",
+   "QNX060"
+  ]
+ },
+ {
+  "project": "vsomeip",
+  "upstream": "COVESA/vsomeip",
+  "base": "02c199dff8",
+  "files_scanned": 564,
+  "lines": 111562,
+  "seconds": 0.68,
+  "tool": {
+   "files_hit": 8,
+   "files": 10,
+   "hunks_hit": 10,
+   "hunks": 22,
+   "locations": 54,
+   "flagged_files": 20,
+   "flagged_files_in_truth": 8
+  },
+  "tool_ew": {
+   "files_hit": 7,
+   "files": 10,
+   "hunks_hit": 8,
+   "hunks": 22,
+   "locations": 50,
+   "flagged_files": 19,
+   "flagged_files_in_truth": 7
+  },
+  "grep": {
+   "files_hit": 7,
+   "files": 10,
+   "hunks_hit": 8,
+   "hunks": 22,
+   "locations": 154,
+   "flagged_files": 85,
+   "flagged_files_in_truth": 7
+  },
+  "link_plan": {
+   "socket": true
+  },
+  "rules": [
+   "QNX031",
+   "QNX033",
+   "QNX035",
+   "QNX041",
+   "QNX050"
+  ]
+ }
+]
