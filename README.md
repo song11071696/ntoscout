@@ -54,7 +54,10 @@ upstream code from before the port. Rules were tuned on a dev split and then che
 
 The link plan named the library that the qnx-ports build recipes later added in all 4 projects where they add one
 (pistache and restbed `-lsocket`, libuv `-lm`/`-lfsnotify`, lighttpd `-lfsnotify`).
-Full method, the numbers I am not proud of, and how to reproduce them: [eval/RESULTS.md](eval/RESULTS.md).
+About half the files is roughly what to expect from a tool that does not compile anything. Many porting edits are
+new QNX code (a new audio backend, a resolver feature) or a `#define` placed far from the line that needed it, and no
+static scan can predict those. Compared with grep it finds 1.7x as many of the files porters edited, but it also flags
+more files. Full method, the weak numbers, and how to reproduce them: [eval/RESULTS.md](eval/RESULTS.md).
 
 ## Install and run
 ```bash
@@ -77,6 +80,10 @@ Other options: `--exclude REGEX` (e.g. `--exclude '^third_party/'`), `--min-seve
 `Makefile` (recursive, `LIST=OS`), `common.mk`, `nto-aarch64-le/`, `nto-x86_64-o/`, and for CMake projects
 `qnx800.toolchain.cmake` (`CMAKE_SYSTEM_NAME QNX`, `qcc`/`q++`, `gcc_nto<cpu>`).
 
+> **Verification status:** the generated files and `gw_qnx.c` have not been through `qcc` yet; there was no SDP on the
+> build host. `tools/stubcheck.sh` only checks `gw_qnx.c` for syntax and call arity against prototypes copied from the
+> QNX 8.0 reference. It does not check types or constant values against the real headers.
+
 * QNX version: **QNX OS 8.0** (QNX SDP 8.0, QNX Everywhere non-commercial license)
 * Toolchain: `qcc`/`q++` from QNX SDP 8.0, targets `gcc_ntoaarch64le` and `gcc_ntox86_64`
 * Target: Raspberry Pi 4/5 (aarch64le) or QEMU (x86_64 / aarch64)
@@ -96,7 +103,12 @@ scp gw_qnx qnxuser@<target>:/data/home/qnxuser/ && ssh qnxuser@<target> ./gw_qnx
    plus the [io-sock socket API list](https://www.qnx.com/developers/docs/8.0/com.qnx.doc.neutrino.io_sock/topic/socket_api.html)
    into `ntoscout/qnx80_api.json`: 2,187 symbols with their header and the library from the page's *Library:* line.
    This is how ntoscout knows that `inotify_init()` exists on QNX but needs `-lfsnotify`, and that `regcomp()` needs
-   `-lregex`. A test (`tests/test_rules_consistency.py`) checks that no rule calls a function "Linux-only" if QNX 8.0
+   `-lregex`. Three of the 2,187 entries:
+   ```json
+   "inotify_init": {"headers": ["sys/inotify.h"], "libs": ["fsnotify"], "page": "\u2026/lib_ref/topic/i/inotify_init.html"}
+   "regcomp": {"headers": ["regex.h"], "libs": ["regex"], "page": "\u2026/lib_ref/topic/r/regcomp.html"}
+   "ThreadCtl": {"headers": ["sys/neutrino.h"], "libs": ["c"], "page": "\u2026/lib_ref/topic/t/threadctl.html"}
+   ``` A test (`tests/test_rules_consistency.py`) checks that no rule calls a function "Linux-only" if QNX 8.0
    documents it.
 2. **Differential preprocessor.** Every `#if` chain is evaluated twice, once with the macros gcc defines on Linux
    and once with what `qcc` defines for QNX 8.0 (`__QNX__=800`, `__QNXNTO__`, `__unix__`). Unknown project macros
